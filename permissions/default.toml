@@ -1,0 +1,11 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read the current one."
+permissions = [
+  "allow-current",
+  "allow-added-ssids",
+  "allow-add",
+  "allow-request-join",
+  "allow-forget",
+]

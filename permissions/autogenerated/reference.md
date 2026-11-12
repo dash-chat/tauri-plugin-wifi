@@ -1,0 +1,151 @@
+## Default Permission
+
+Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read the current one.
+
+#### This default permission set includes the following:
+
+- `allow-current`
+- `allow-added-ssids`
+- `allow-add`
+- `allow-request-join`
+- `allow-forget`
+
+## Permission Table
+
+<table>
+<tr>
+<th>Identifier</th>
+<th>Description</th>
+</tr>
+
+
+<tr>
+<td>
+
+`wifi:allow-add`
+
+</td>
+<td>
+
+Enables the add command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-add`
+
+</td>
+<td>
+
+Denies the add command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:allow-added-ssids`
+
+</td>
+<td>
+
+Enables the added_ssids command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-added-ssids`
+
+</td>
+<td>
+
+Denies the added_ssids command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:allow-current`
+
+</td>
+<td>
+
+Enables the current command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-current`
+
+</td>
+<td>
+
+Denies the current command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:allow-forget`
+
+</td>
+<td>
+
+Enables the forget command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-forget`
+
+</td>
+<td>
+
+Denies the forget command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:allow-request-join`
+
+</td>
+<td>
+
+Enables the request_join command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-request-join`
+
+</td>
+<td>
+
+Denies the request_join command without any pre-configured scope.
+
+</td>
+</tr>
+</table>
