@@ -1,6 +1,6 @@
 ## Default Permission
 
-Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.
+Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the one the device is on.
 
 #### This default permission set includes the following:
 

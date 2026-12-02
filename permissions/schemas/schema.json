@@ -367,10 +367,10 @@
           "markdownDescription": "Denies the subscribe_to_network command without any pre-configured scope."
         },
         {
-          "description": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`",
+          "description": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the one the device is on.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`",
           "type": "string",
           "const": "default",
-          "markdownDescription": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`"
+          "markdownDescription": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the one the device is on.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`"
         }
       ]
     }

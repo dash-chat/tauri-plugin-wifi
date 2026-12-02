@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "author": "Dash Chat",
   "license": "MIT",
-  "description": "JS bindings for tauri-plugin-wifi: add, join, forget and list the Wi-Fi networks the app configured, and read the current one.",
+  "description": "JS bindings for tauri-plugin-wifi: add, join, forget and list the Wi-Fi networks the app configured, and read the one the device is on.",
   "type": "module",
   "types": "./dist-js/index.d.ts",
   "main": "./dist-js/index.cjs",
