@@ -2,7 +2,10 @@ package org.dashchat.wifi
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.LinkProperties
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.net.wifi.WifiNetworkSuggestion
@@ -23,24 +26,44 @@ private const val UNKNOWN_SSID = "<unknown ssid>"
  * (`cmd wifi network-suggestions-set-user-approved` does it from adb).
  */
 object WifiControl {
-    data class Current(val ssid: String, val address: String, val prefixLength: Int)
+    data class WifiNetwork(val ssid: String, val address: String, val prefixLength: Int)
 
     class Unsupported(message: String) : Exception(message)
 
     class Failed(message: String) : Exception(message)
 
-    fun current(context: Context): Current {
+    fun network(context: Context): WifiNetwork {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val wifiNetwork = cm.allNetworks.firstOrNull { network ->
             cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-        } ?: return Current("", "", 0)
+        } ?: return WifiNetwork("", "", 0)
         val link = cm.getLinkProperties(wifiNetwork)?.linkAddresses
             ?.firstOrNull { it.address is Inet4Address }
-        return Current(
+        return WifiNetwork(
             ssid(context, cm, wifiNetwork),
             link?.address?.hostAddress ?: "",
             link?.prefixLength ?: 0,
         )
+    }
+
+    /** Calls `onChange` with the network the device is on, now and every time
+     *  a Wi-Fi network comes, goes or changes, for as long as the process
+     *  lives. */
+    fun watchNetwork(context: Context, onChange: (WifiNetwork) -> Unit) {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val wifiNetworks = NetworkRequest.Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .build()
+        cm.registerNetworkCallback(wifiNetworks, object : ConnectivityManager.NetworkCallback() {
+            override fun onLinkPropertiesChanged(changed: Network, link: LinkProperties) =
+                onChange(network(context))
+
+            override fun onCapabilitiesChanged(changed: Network, capabilities: NetworkCapabilities) =
+                onChange(network(context))
+
+            override fun onLost(lost: Network) = onChange(network(context))
+        })
+        onChange(network(context))
     }
 
     private fun ssid(context: Context, cm: ConnectivityManager, network: android.net.Network): String {

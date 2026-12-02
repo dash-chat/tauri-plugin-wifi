@@ -319,18 +319,6 @@
           "markdownDescription": "Denies the added_ssids command without any pre-configured scope."
         },
         {
-          "description": "Enables the current command without any pre-configured scope.",
-          "type": "string",
-          "const": "allow-current",
-          "markdownDescription": "Enables the current command without any pre-configured scope."
-        },
-        {
-          "description": "Denies the current command without any pre-configured scope.",
-          "type": "string",
-          "const": "deny-current",
-          "markdownDescription": "Denies the current command without any pre-configured scope."
-        },
-        {
           "description": "Enables the forget command without any pre-configured scope.",
           "type": "string",
           "const": "allow-forget",
@@ -341,6 +329,18 @@
           "type": "string",
           "const": "deny-forget",
           "markdownDescription": "Denies the forget command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the network command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-network",
+          "markdownDescription": "Enables the network command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the network command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-network",
+          "markdownDescription": "Denies the network command without any pre-configured scope."
         },
         {
           "description": "Enables the request_join command without any pre-configured scope.",
@@ -355,10 +355,22 @@
           "markdownDescription": "Denies the request_join command without any pre-configured scope."
         },
         {
-          "description": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read the current one.\n#### This default permission set includes:\n\n- `allow-current`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`",
+          "description": "Enables the subscribe_to_network command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-subscribe-to-network",
+          "markdownDescription": "Enables the subscribe_to_network command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the subscribe_to_network command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-subscribe-to-network",
+          "markdownDescription": "Denies the subscribe_to_network command without any pre-configured scope."
+        },
+        {
+          "description": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`",
           "type": "string",
           "const": "default",
-          "markdownDescription": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read the current one.\n#### This default permission set includes:\n\n- `allow-current`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`"
+          "markdownDescription": "Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.\n#### This default permission set includes:\n\n- `allow-network`\n- `allow-subscribe-to-network`\n- `allow-added-ssids`\n- `allow-add`\n- `allow-request-join`\n- `allow-forget`"
         }
       ]
     }

@@ -1,4 +1,5 @@
-//! Wi-Fi control for test harnesses that walk a phone across networks.
+//! The Wi-Fi network the device is on, and control over the ones the app
+//! configured, for test harnesses that walk a phone across networks.
 //!
 //! The model is the one iOS imposes: an app owns the networks it configured
 //! and nothing else. `add` registers one as the app's — the platform then
@@ -6,15 +7,20 @@
 //! when nothing the user saved is in range — `request_join` (iOS only) adds
 //! one, has the user asked, and returns once the device is on it or the
 //! request failed, `forget` drops one (the OS then falls back to whatever the
-//! user has saved), `added_ssids` lists the app's own, and `current` reads
-//! the interface. The SSID in `current` is only known where the OS lets the
+//! user has saved), `added_ssids` lists the app's own, and `network` reads
+//! the interface. The SSID in `network` is only known where the OS lets the
 //! app see it — on iOS that is the networks the app configured itself — so
 //! the address is the reliable "on a network" signal.
+//! `subscribe_to_network` streams that same reading, now and on every change.
+//! A desktop only reads: it has an address while a Wi-Fi interface does, and
+//! never an SSID.
 use serde::{Deserialize, Serialize};
 use tauri::{
   plugin::{Builder, TauriPlugin},
-  AppHandle, Manager, Runtime,
+  AppHandle, Manager, Runtime, Wry,
 };
+use tauri_plugin_subscriptions::subscription;
+use tokio_stream::{wrappers::WatchStream, Stream};
 
 #[cfg(target_os = "android")]
 #[path = "android.rs"]
@@ -23,17 +29,19 @@ mod imp;
 #[path = "ios.rs"]
 mod imp;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
-#[path = "unsupported.rs"]
+#[path = "desktop.rs"]
 mod imp;
+#[cfg(mobile)]
+mod mobile;
 
 mod error;
 
 pub use error::{Error, Result};
 pub use imp::Wifi;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CurrentNetwork {
+pub struct WifiNetwork {
   /// The SSID the device is on, or "" when it is on none or the OS hides it.
   pub ssid: String,
   /// The IPv4 address of the Wi-Fi interface, or "" while it has none.
@@ -62,8 +70,17 @@ pub struct ForgetArgs {
 }
 
 #[tauri::command]
-async fn current<R: Runtime>(app: AppHandle<R>) -> Result<CurrentNetwork> {
-  app.state::<Wifi<R>>().current().await
+async fn network<R: Runtime>(app: AppHandle<R>) -> Result<WifiNetwork> {
+  app.state::<Wifi<R>>().network().await
+}
+
+/// Streams the network the device is on, now and every time it changes.
+#[subscription]
+async fn subscribe_to_network(
+  app: AppHandle,
+) -> std::result::Result<impl Stream<Item = WifiNetwork>, Error> {
+  let network = app.state::<Wifi<Wry>>().watch_network().await?;
+  Ok(WatchStream::new(network))
 }
 
 #[tauri::command]
@@ -99,10 +116,12 @@ async fn forget<R: Runtime>(app: AppHandle<R>, ssid: String) -> Result<()> {
   app.state::<Wifi<R>>().forget(ForgetArgs { ssid }).await
 }
 
-pub fn init<R: Runtime>() -> TauriPlugin<R> {
+/// For the Wry runtime only, which is what a `#[subscription]` streams to.
+pub fn init() -> TauriPlugin<Wry> {
   Builder::new("wifi")
     .invoke_handler(tauri::generate_handler![
-      current,
+      network,
+      subscribe_to_network,
       added_ssids,
       add,
       request_join,

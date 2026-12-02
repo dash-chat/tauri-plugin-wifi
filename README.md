@@ -11,9 +11,9 @@ nothing else. It does not scan, and it cannot turn the radio off or on.
 
 | Platform | Support |
 |----------|---------|
-| Android  | add / forget / addedSsids / current (network suggestions, API 29+); no requestJoin |
-| iOS      | add / requestJoin / forget / addedSsids / current (`NEHotspotConfiguration`) |
-| Desktop  | None (commands reject) |
+| Android  | add / forget / addedSsids / network (network suggestions, API 29+); no requestJoin |
+| iOS      | add / requestJoin / forget / addedSsids / network (`NEHotspotConfiguration`) |
+| Desktop  | network only, without the SSID (every other command rejects) |
 
 ## Installation
 
@@ -42,7 +42,7 @@ and grant the `wifi:default` permission in a capability.
 ## Usage
 
 ```ts
-import { add, addedSsids, current, forget, requestJoin } from 'tauri-plugin-wifi-api'
+import { add, addedSsids, forget, network, requestJoin } from 'tauri-plugin-wifi-api'
 ```
 
 - `add(ssid, passphrase)` registers a network as the app's (an empty
@@ -52,10 +52,16 @@ import { add, addedSsids, current, forget, requestJoin } from 'tauri-plugin-wifi
 - `forget(ssid)` drops one and the OS falls back to whatever the user has
   saved.
 - `addedSsids()` lists the app's own, in range or not.
-- `current()` reads the interface: `{ ssid, address, prefixLength }`, where
+- `network()` reads the interface: `{ ssid, address, prefixLength }`, where
   `address` is the IPv4 of the Wi-Fi interface ("" while there is none),
   `prefixLength` its subnet's (0 while there is none), and `ssid` is only
   known where the OS lets the app see it.
+- The `plugin:wifi|subscribe_to_network` command streams that same reading,
+  now and on every change. It is a
+  [tauri-plugin-subscriptions](https://github.com/dash-chat/tauri-plugin-subscriptions)
+  subscription: `subscribe<WifiNetwork>('plugin:wifi|subscribe_to_network')`.
+  From Rust, `app.state::<Wifi<R>>().watch_network()` gives the same as a
+  `tokio::sync::watch::Receiver`.
 
 ## Platform notes
 

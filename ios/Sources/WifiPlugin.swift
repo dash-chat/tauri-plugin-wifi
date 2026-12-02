@@ -1,4 +1,5 @@
 import Foundation
+import Network
 import NetworkExtension
 import SwiftRs
 import Tauri
@@ -18,7 +19,11 @@ class ForgetArgs: Decodable {
   let ssid: String
 }
 
-struct CurrentNetwork: Encodable {
+class WatchNetworkArgs: Decodable {
+  let channel: Channel
+}
+
+struct WifiNetwork: Encodable {
   let ssid: String
   let address: String
   let prefixLength: Int
@@ -77,14 +82,31 @@ func describe(_ error: Error) -> String {
 /// and wifi-info entitlements on the host app; `fetchCurrent` names only the
 /// networks the app configured unless it also holds location permission.
 class WifiPlugin: Plugin {
-  @objc public func current(_ invoke: Invoke) throws {
+  private let wifiPaths = NWPathMonitor(requiredInterfaceType: .wifi)
+
+  private func fetchNetwork(_ completion: @escaping (WifiNetwork) -> Void) {
     NEHotspotNetwork.fetchCurrent { network in
       let iface = ipv4Interface(WIFI_INTERFACE)
-      invoke.resolve(
-        CurrentNetwork(
+      completion(
+        WifiNetwork(
           ssid: network?.ssid ?? "", address: iface?.address ?? "",
           prefixLength: iface?.prefixLength ?? 0))
     }
+  }
+
+  @objc public func network(_ invoke: Invoke) throws {
+    fetchNetwork { invoke.resolve($0) }
+  }
+
+  /// Sends the network the device is on down the channel, now and every time the Wi-Fi
+  /// path changes, for as long as the process lives.
+  @objc public func watchNetwork(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(WatchNetworkArgs.self)
+    wifiPaths.pathUpdateHandler = { _ in
+      self.fetchNetwork { try? args.channel.send($0) }
+    }
+    wifiPaths.start(queue: DispatchQueue.global())
+    invoke.resolve()
   }
 
   @objc public func addedSsids(_ invoke: Invoke) throws {

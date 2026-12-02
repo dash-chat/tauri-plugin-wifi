@@ -2,7 +2,7 @@
 name = "tauri-plugin-wifi"
 version = "0.1.0"
 authors = ["Dash Chat"]
-description = "Add, join, forget and list the Wi-Fi networks a Tauri mobile app configured itself, and read the one the device is on."
+description = "Read and watch the Wi-Fi network the device is on, and add, join, forget and list the ones a Tauri mobile app configured itself."
 edition = "2021"
 rust-version = "1.77.2"
 exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
@@ -12,6 +12,13 @@ links = "tauri-plugin-wifi"
 tauri = { version = "2.9.2" }
 serde = "1.0"
 thiserror = "2"
+tokio = { version = "1", features = ["sync"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tauri-plugin-subscriptions = { git = "https://github.com/dash-chat/tauri-plugin-subscriptions", rev = "30d1a889a4d7fca0a28bc9d77a7662b6f95cec29" }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+netdev = "0.43"
+if-watch = { version = "3", features = ["tokio"] }
 
 [build-dependencies]
 tauri-plugin = { version = "2.5.1", features = ["build"] }

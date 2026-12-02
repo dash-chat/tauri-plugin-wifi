@@ -5,9 +5,9 @@ import { invoke } from '@tauri-apps/api/core'
  * and nothing else. `add` registers one as the app's, `requestJoin` (iOS
  * only) adds one, asks, and waits for the device to be on it, `forget` drops
  * one (the OS then falls back to whatever the user has saved), `addedSsids`
- * lists the app's own, and `current` reads the interface.
+ * lists the app's own, and `network` reads the interface.
  */
-export interface CurrentNetwork {
+export interface WifiNetwork {
   /** The SSID the device is on, or "" when it is on none or the OS hides it
    *  (on iOS every network the app did not configure itself). */
   ssid: string
@@ -22,8 +22,8 @@ export interface AddedSsids {
   ssids: string[]
 }
 
-export function current(): Promise<CurrentNetwork> {
-  return invoke('plugin:wifi|current')
+export function network(): Promise<WifiNetwork> {
+  return invoke('plugin:wifi|network')
 }
 
 export function addedSsids(): Promise<AddedSsids> {

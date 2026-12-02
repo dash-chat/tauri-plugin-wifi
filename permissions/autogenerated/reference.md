@@ -1,10 +1,11 @@
 ## Default Permission
 
-Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read the current one.
+Add, request a join (iOS), forget and list the Wi-Fi networks the app configured, and read and watch the current one.
 
 #### This default permission set includes the following:
 
-- `allow-current`
+- `allow-network`
+- `allow-subscribe-to-network`
 - `allow-added-ssids`
 - `allow-add`
 - `allow-request-join`
@@ -74,32 +75,6 @@ Denies the added_ssids command without any pre-configured scope.
 <tr>
 <td>
 
-`wifi:allow-current`
-
-</td>
-<td>
-
-Enables the current command without any pre-configured scope.
-
-</td>
-</tr>
-
-<tr>
-<td>
-
-`wifi:deny-current`
-
-</td>
-<td>
-
-Denies the current command without any pre-configured scope.
-
-</td>
-</tr>
-
-<tr>
-<td>
-
 `wifi:allow-forget`
 
 </td>
@@ -126,6 +101,32 @@ Denies the forget command without any pre-configured scope.
 <tr>
 <td>
 
+`wifi:allow-network`
+
+</td>
+<td>
+
+Enables the network command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-network`
+
+</td>
+<td>
+
+Denies the network command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
 `wifi:allow-request-join`
 
 </td>
@@ -145,6 +146,32 @@ Enables the request_join command without any pre-configured scope.
 <td>
 
 Denies the request_join command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:allow-subscribe-to-network`
+
+</td>
+<td>
+
+Enables the subscribe_to_network command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`wifi:deny-subscribe-to-network`
+
+</td>
+<td>
+
+Denies the subscribe_to_network command without any pre-configured scope.
 
 </td>
 </tr>
