@@ -3,6 +3,7 @@ name = "tauri-plugin-wifi"
 version = "0.1.0"
 authors = ["Dash Chat"]
 description = "Read and watch the Wi-Fi network the device is on, and add, join, forget and list the ones a Tauri mobile app configured itself."
+license = "MIT"
 edition = "2021"
 rust-version = "1.77.2"
 exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
