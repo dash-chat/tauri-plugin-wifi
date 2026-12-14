@@ -15,7 +15,7 @@ serde = "1.0"
 thiserror = "2"
 tokio = { version = "1", features = ["sync"] }
 tokio-stream = { version = "0.1", features = ["sync"] }
-tauri-plugin-subscriptions = { git = "https://github.com/dash-chat/tauri-plugin-subscriptions", rev = "30d1a889a4d7fca0a28bc9d77a7662b6f95cec29" }
+tauri-plugin-subscriptions = { git = "https://github.com/dash-chat/tauri-plugin-subscriptions", rev = "14d75b372c02eb02850532e055e4fc0717cc228b" }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 netdev = "0.43"
